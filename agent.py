@@ -31,7 +31,7 @@ Write only one MySQL SELECT query, no explanation, for: {question}"""
 
 def run_sql(sql):
     if not sql.lower().startswith("select"):
-        return "Sirf SELECT query allowed hai."
+        return "Only SELECT queries are allowed."
     conn = mysql.connector.connect(
         host="localhost",
         user="root",
@@ -43,7 +43,7 @@ def run_sql(sql):
     return df
 
 while True:
-    question = input("\nSawaal poochho (band karne ke liye 'exit'): ")
+    question = input("\nAsk a question (type 'exit' to quit): ")
     if question.lower() == "exit":
         break
     sql = make_sql(question)
@@ -51,4 +51,4 @@ while True:
     try:
         print(run_sql(sql))
     except Exception as e:
-        print("Error aaya:", e)
+        print("Error:", e)
