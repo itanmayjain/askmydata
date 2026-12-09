@@ -14,7 +14,18 @@ customers(customer_id, name, city, signup_date)
 products(product_id, product_name, category, price)
 orders(order_id, customer_id, order_date)
 order_items(item_id, order_id, product_id, quantity)
+
+Relationships:
+orders.customer_id = customers.customer_id
+order_items.order_id = orders.order_id
+order_items.product_id = products.product_id
+
+Rules:
+- The price column exists only in the products table.
+- Revenue = products.price * order_items.quantity.
+- A customer's spending = total revenue of all their orders.
 """
+
 
 def make_sql(question):
     prompt = f"""You are a MySQL expert.
