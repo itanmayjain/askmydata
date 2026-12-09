@@ -1,0 +1,7 @@
+Return Policy: Customers can return products within 7 days of delivery. Items must be unused and in original packaging.
+
+Refund Policy: Refunds are processed within 5 business days after the returned item is received.
+
+Shipping Policy: Orders above Rs 999 get free shipping. Delivery takes 3 to 5 days in metro cities.
+
+Warranty: Electronics come with a 1 year warranty. Fashion items have no warranty.
