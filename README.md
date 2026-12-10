@@ -37,11 +37,18 @@ Zero. All tools are free and run on a local computer.
 A daily workflow runs a SQL query on MySQL (revenue by category) and saves the result as a CSV report. The workflow is saved in `n8n/daily_sales_report.json`.
 Note: it runs only while the computer and n8n are on. A real company would host n8n on a server.
 
-## Coming soon
-Combining SQL and RAG in one assistant
+## Combined Assistant
+`assistant.py` is the main file. For each question it decides whether to use the SQL database or the policy documents, then answers from that source.
 
-## Setup
+How it decides: questions with words like return, refund, shipping, warranty go to the documents (RAG). Everything else goes to text-to-SQL. I first tried letting the AI model choose, but the small local model sometimes picked the wrong source, so I replaced it with this simple rule.
+
+Tested on 6 questions (3 SQL, 3 policy): 6 out of 6 answered correctly.
+An earlier version answered one policy question inconsistently. Fixed by setting temperature to 0 and tightening the prompt.
+
+Limitations: small test set, dummy data, and the keyword rule will miss policy questions that do not use those words.
+
+## How to run
 1. Install Python, MySQL and Ollama
 2. Run `sql/setup.sql`, then `gen_data.py`
 3. Create a `.env` file with `DB_PASSWORD=your_password`
-4. Run `agent.py` (SQL questions) or `rag.py` (policy questions)
+4. Run `assistant.py`
