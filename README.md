@@ -1,4 +1,4 @@
-Demo Video : https://youtu.be/2wLxkrL9oUo
+Demo Video: https://youtu.be/2wLxkrL9oUo
 
 # AskMyData - AI Business Analyst Assistant
 
